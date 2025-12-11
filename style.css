@@ -1,0 +1,750 @@
+/* ===================================================================
+    全站初始化（Reset）
+=================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+html, body {
+  overflow-x: hidden; /* ⭐ 避免 RWD 偏移造成 X 軸 */
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px; /* ⭐ 全站統一圓角 */
+  object-fit: cover;
+}
+
+
+/* ===================================================================
+    主題變數（Color / Font）
+=================================================================== */
+:root {
+  --main-font: "Noto Sans TC", sans-serif;
+  --title-color: #333;
+  --text-color: #555;
+  --gray-bg: #f5f6f7;
+  --primary: #a95f67;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+}
+
+
+body {
+  font-family: var(--main-font);
+  background: var(--gray-bg);
+  padding-bottom: 80px;
+  line-height: 1.6;
+}
+
+
+/* ===================================================================
+    HERO 區（作品集大標）
+=================================================================== */
+.hero-banner {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.hero-banner h1 {
+  font-size: 40px;
+  color: var(--title-color);
+  font-size: clamp(28px, 5vw, 40px);
+}
+
+.hero-banner p {
+  margin-top: 10px;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.hero-banner .tag {
+  margin-top: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: inline-block;
+  color: #fff;
+  background: var(--primary);
+}
+
+
+/* ===================================================================
+    Intro 專案介紹區域
+=================================================================== */
+.intro {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 20px;
+  line-height: 1.7;
+}
+
+
+/* ===================================================================
+    標題樣式
+=================================================================== */
+.section-title {
+  margin: 60px 0 24px;
+  text-align: center;
+  font-size: 28px;
+  color: var(--title-color);
+}
+
+.section {
+  padding: 20px;
+}
+
+.desc {
+  margin-bottom: 16px;
+  color: #666;
+  font-size: 15px;
+}
+
+
+/* ===================================================================
+    Header（LOGO + Nav）
+=================================================================== */
+.header,
+.grid-q4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.logo img {
+  width: 80px;      /* ⭐ 若 Logo 太大，可改 60–100 */
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 手機：導覽列自動換行（避免擠出 X 軸） */
+@media (max-width: 480px) {
+  .header,
+  .grid-q4 {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+
+/* ===================================================================
+    FLEX Components（元件 1〜6）
+=================================================================== */
+
+/* ---------- 元件 1：三卡片 ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.card {
+  flex: 1 1 calc(33.33% - 24px);
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .card { flex: 1 1 calc(50% - 24px); }
+}
+
+@media (max-width: 480px) {
+  .card { flex: 1 1 100%; }
+}
+
+
+/* ---------- 元件 2：左右兩欄 ---------- */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.content {
+  flex: 3;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.sidebar {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .content, .sidebar { flex: 1 1 100%; }
+}
+
+
+/* ---------- 元件 3：RWD 卡片牆 ---------- */
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.box {
+  flex: 1 1 calc(33.33% - 20px);
+}
+
+@media (max-width: 768px) {
+  .box { flex: 1 1 calc(50% - 20px); }
+}
+
+@media (max-width: 480px) {
+  .box { flex: 1 1 100%; }
+}
+
+
+/* ---------- 元件 4：Header Flex ---------- */
+
+.q4.header {
+  background: #fff;       
+  padding: 16px 24px;     
+  border-radius: 16px;    
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+
+.header img,
+.q4.header img {
+  max-width: 60px;  
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- 元件 5：圖片錯落排版（Flex） ---------- */
+
+.gallery {
+  column-count: 3;
+  column-gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+
+/* Flex 基本寬度 */
+.gallery .tall,
+.gallery .img {
+  flex: 1 1 calc(33.33% - 16px);
+}
+
+.gallery .wide {
+  flex: 1 1 calc(66.66% - 16px);
+}
+
+/* 高度設定 */
+.gallery .tall { height: 420px; }
+.gallery .img { height: 260px; }
+.gallery .wide { height: 260px; }
+
+
+
+/* 手機：回復正常 */
+@media (max-width: 480px) {
+  .gallery .tall,
+  .gallery .img,
+  .gallery .wide {
+    flex: 1 1 100%;
+    height: auto;
+    margin-top: 0;
+  }
+}
+
+
+/* ---------- 元件 6：Landing Page Flex ---------- */
+/* --------------------
+   Global LP Spacing
+-------------------- */
+.lp > * {
+  margin-bottom: 32px;     /* 元件間統一呼吸感 */
+}
+
+/* --------------------
+   Header Bar
+-------------------- */
+.lp-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.lp-header-bar .logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2F3A3C;
+}
+
+.lp-header-bar .menu a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #495455;
+  font-weight: 500;
+}
+
+.lp-hero {
+  margin-bottom: 24px;   
+}
+
+/* --------------------
+   Hero Section
+-------------------- */
+.hero-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-wrap img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  color: #fff;
+}
+
+.hero-text h2 {
+  font-size: 28px;
+  margin: 0 0 4px;
+}
+
+
+
+
+/* --------------------
+   Features
+-------------------- */
+.lp-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.lp-features .f {
+  flex: 1 1 calc(33.33% - 20px);
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.lp-features h4 {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+
+
+/* --------------------
+   Two Column Section
+-------------------- */
+.lp-two {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+  flex-wrap: nowrap;          /* 保持兩欄並排 */
+}
+
+.lp-two .img-area {
+  flex: 1 1 50%;
+}
+
+.lp-two .img-area img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.lp-two .text {
+  flex: 1 1 50%;
+  max-width: 520px;        
+}
+
+
+/* --------------------
+   Footer Bar
+-------------------- */
+.lp-footer {
+  margin: 40px auto 0;
+  padding: 20px 28px;
+  max-width: 900px;
+
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+
+  text-align: center;
+  color: #2F3A3C;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+
+
+
+
+
+
+/* ===================================================================
+    GRID Components（元件 1〜6）
+=================================================================== */
+
+/* Grid 1：三卡片 */
+.grid-q1 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+
+@media (max-width: 768px) {
+  .grid-q1 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .grid-q1 { grid-template-columns: 1fr; }
+}
+
+
+/* Grid 2：左右兩欄 */
+.grid-q2 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 3fr 1fr;
+}
+
+@media (max-width: 768px) {
+  .grid-q2 { grid-template-columns: 1fr; }
+}
+
+
+/* Grid 3：auto-fit 卡片牆 */
+.grid-q3 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+
+/* Grid 4：Header */
+
+
+.grid-q4 {
+  display: grid;
+  grid-template-columns: auto 1fr; /* 讓左邊自動，右邊佔滿剩餘空間 */
+  align-items: center;
+  padding: 12px 4%;
+  gap: 20px;
+}
+
+/* 導覽列靠右 */
+.grid-q4 .nav {
+  justify-self: end; /* 讓 nav 靠右對齊 */
+  display: flex;
+  gap: 20px;
+}
+
+.grid-q4 .nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #333;
+}
+
+
+.grid-q4 {
+  background: #fff;
+  padding: 16px 24px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.header img,
+.grid-q4 img {
+  max-width: 60px;     
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Grid 5：瀑布流 */
+.grid-q5 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-q5 .tall { grid-row: span 2; }
+.grid-q5 .wide { grid-column: span 2; }
+
+@media (max-width: 480px) {
+  .grid-q5 {
+    grid-template-columns: 1fr;
+  }
+  .grid-q5 .tall,
+  .grid-q5 .wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+
+/* Grid 6：Landing Page */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 1100px;
+  margin: auto; 
+}
+
+/* ================================
+   Header
+================================ */
+.lp-header-bar {
+  background: #fff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  width: 100%;
+}
+
+.lp-header-bar .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2F3A3C;
+  letter-spacing: 0.5px;
+}
+
+.lp-header-bar .menu a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #4A5557;
+  font-weight: 500;
+}
+
+.lp-header-bar .menu a:hover {
+  color: #2F3A3C;
+}
+
+/* ================================
+   Hero Section
+================================ */
+.hero img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* ================================
+   Features（使用 .cards）
+================================ */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: 0.25s;
+}
+
+.cards .card {
+  flex: 1 1 calc(33.33% - 20px);
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.cards img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.cards p {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ================================
+   Two Column Section
+================================ */
+.twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.twocol img {
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.twocol .text h3 {
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2F3A3C;
+}
+
+.twocol .text p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+  color: #444;
+  font-size: 15px;
+}
+
+
+/* ================================
+   Footer
+================================ */
+.footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 24px;
+  background: #fff;
+  border-radius: 14px;
+  font-size: 14px;
+  color: #666;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+
+/* ================================
+   RWD — 平板
+================================ */
+@media (max-width: 900px) {
+  .twocol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   RWD — 手機版
+================================ */
+@media (max-width: 600px) {
+  .cards .card {
+    flex: 1 1 100%;
+  }
+}
+
+/* -------- Landing Page：Features 卡片排版 -------- */
+.lp-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  margin-bottom: 48px;
+}
+
+.lp-features .card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* 手機版：單欄 */
+@media (max-width: 480px) {
+  .lp-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===================================================================
+    Footer
+=================================================================== */
+.site-footer {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+}
+
+/* ======================================================
+   Showcase 元件分隔線與區塊間距（推薦）
+====================================================== */
+
+.section {
+  padding: 40px 20px;
+  margin: 0 auto;
+  max-width: 1180px; /* ⭐ 讓內容不會太寬 */
+  border-bottom: 1px solid #e5e5e5; /* ⭐ 分隔線 */
+}
+
+.section:last-of-type {
+  border-bottom: none; /* 最後一個不要線 */
+}
+
+/* 元件標題間距美化 */
+.section h3 {
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.section .desc {
+  margin-bottom: 20px;
+  color: #555;
+}

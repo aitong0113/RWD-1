@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Layout Showcase | Abbie</title>
+
+  <!-- 連結你的 CSS（需自行建立 style.css） -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google 字體（美化用） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+
+  <!-- ============================
+       Hero 區（作品集介紹）
+  ============================= -->
+  <header class="hero-banner">
+    <h1>CSS Layout Showcase</h1>
+    <p>以清爽排版呈現自然韻律，在結構裡看見秩序與呼吸。</p>
+    <span class="tag">Flexbox × Grid × RWD 前端切版作品集 · 2025</span>
+  </header>
+
+
+  <!-- ============================
+       專案說明
+  ============================= -->
+  <section class="intro">
+    <h2>📦 專案介紹</h2>
+    <p>
+      這份作品集以「大自然的和諧」為靈感，示範前端排版中最常運用的 Flex 與 Grid。
+      每一個版型都像是一段流動的節奏：
+      有些穩定、有些輕盈、有些自由錯落。
+
+      希望透過這些元件，你能看見排版的呼吸感、結構的平衡，
+      以及前端切版帶來的柔軟與秩序。
+    </p>
+
+
+    <!-- ======================================================
+     FLEX 展示區
+====================================================== -->
+    <h2 class="section-title">Flex Components Showcase</h2>
+
+    <!-- ========== Flex 1：三卡片等寬 ========== -->
+    <section class="section">
+      <h3>元件 1：三卡片等寬排列（Flex）</h3>
+      <p class="desc">使用 flex 子元素 flex:1 建立三等分排版。</p>
+
+      <div class="q1 cards">
+        <div class="card">
+          <img src="https://picsum.photos/id/1018/400/250" alt="海霧中的留白感">
+          <p>海霧中的留白感</p>
+        </div>
+
+        <div class="card">
+          <img src="https://picsum.photos/id/1020/400/250" alt="光穿過樹林的晨暖">
+          <p>光穿過樹林的晨暖</p>
+        </div>
+
+        <div class="card">
+          <img src="https://picsum.photos/id/1036/400/250" alt="森林緩步的方向感">
+          <p>森林緩步的方向感</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Flex 2：左右兩欄 ========== -->
+    <section class="section">
+      <h3>元件 2：左右兩欄佈局（內容 + Sidebar）</h3>
+      <p class="desc">典型內容頁版型，示範 Flex 欄位比例控制。使用 flex:3 與 flex:1 建立主要內容與側欄欄位比例。</p>
+
+      <div class="q2 layout">
+        <div class="content">
+          <h4>靜下來聽見自己的位置</h4>
+          <p>
+            主要內容區像心的中央地帶，承載著真正重要的訊息；
+            側欄則像陪伴的風景，提供輕柔的補充與延伸。
+            讓視線在閱讀中自然移動，像散步一樣，有主、有景、有留白。
+          </p>
+        </div>
+
+        <div class="sidebar">
+          <img src="https://picsum.photos/id/1015/400/300">
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Flex 3：RWD 卡片牆 ========== -->
+    <section class="section">
+      <h3>元件 3：RWD 自動換行卡片牆（Flex + Media Query）</h3>
+      <p class="desc">示範 flex-wrap 製作桌機三欄、平板兩欄、手機一欄。</p>
+
+      <div class="q3 wrap">
+        <div class="box"><img src="https://picsum.photos/id/11/400/250"></div>
+        <div class="box"><img src="https://picsum.photos/id/12/400/250"></div>
+        <div class="box"><img src="https://picsum.photos/id/13/400/250"></div>
+        <div class="box"><img src="https://picsum.photos/id/14/400/250"></div>
+        <div class="box"><img src="https://picsum.photos/id/15/400/250"></div>
+        <div class="box"><img src="https://picsum.photos/id/16/400/250"></div>
+      </div>
+    </section>
+
+    <!-- ========== Flex 4：Header 導覽列 ========== -->
+    <section class="section">
+      <h3>元件 4：Header 導覽列（Flex Row）</h3>
+      <p class="desc">使用 space-between 建立 LOGO + 導覽列的常見佈局。</p>
+
+      <header class="q4 header">
+        <img src="./images/logo.jpg" alt="Logo">
+        <nav class="nav">
+          <a href="#">首頁</a>
+          <a href="#">作品</a>
+          <a href="#">聯絡</a>
+        </nav>
+      </header>
+    </section>
+
+    <!-- ========== Flex 5：圖片錯落 ========== -->
+    <section class="section">
+      <h3>元件 5：圖片錯落排列（Flex）</h3>
+      <p class="desc">利用不同 flex-basis 製作不規則圖片瀑布流。</p>
+
+      <div class="q5 gallery">
+        <img class="tall" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900" alt="">
+        <img class="img" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900" alt="">
+        <img class="img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="">
+        <img class="wide" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" alt="">
+      </div>
+    </section>
+
+    <!-- ========== Flex 6：Landing Page ========== -->
+    <section class="section">
+      <h3>元件 6：Landing Page（Flex 整頁排版）</h3>
+      <p class="desc">Hero＋三欄 Feature＋兩欄圖文，完整示範 Flex 佈局能力。</p>
+
+      <header class="lp-header lp-header-bar">
+        <div class="logo">Abbie</div>
+        <nav class="menu">
+          <a href="#">作品</a>
+          <a href="#">紀錄</a>
+          <a href="#">關於</a>
+        </nav>
+      </header>
+
+      <section class="lp-hero card hero-wrap">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600" alt="自然山景">
+        <div class="hero-text">
+          <h2>讓心沉靜下來，設計也會開始說話</h2>
+          <p>在留白中呼吸，讓每一個元素都自然地找到自己的位置。</p>
+        </div>
+      </section>
+
+      <section class="lp-features">
+        <div class="f card">
+          <h4>自然流動的版面節奏</h4>
+          <p>以真實風景的節奏為靈感，讓畫面在柔和中保持方向。</p>
+        </div>
+
+        <div class="f card">
+          <h4>乾淨安定的視覺層次</h4>
+          <p>像森林裡的光線，簡單但能讓人安心地看下去。</p>
+        </div>
+
+        <div class="f card">
+          <h4>貼近人的使用感</h4>
+          <p>排版不是冰冷的技術，而是一段與使用者的對話。</p>
+        </div>
+      </section>
+
+
+      <section class="lp-two">
+
+        <div class="img-area">
+          <img src="https://picsum.photos/id/50/500/300">
+        </div>
+
+        <div class="text">
+          <h3>設計，是在心裡找到一塊安靜的地方</h3>
+          <p>
+            我喜歡透過留白、層次與細節，創造一種令人安心的節奏。當畫面乾淨、結構穩定，使用者的心也能慢慢沉澱下來——這是設計最柔軟的一面，也是我想帶進每一個作品的小小力量。
+          </p>
+        </div>
+
+      </section>
+
+      <footer class="lp-footer">
+        <p>© 2025 Abbie・在每一份設計裡留下呼吸與溫度</p>
+      </footer>
+    </section>
+
+    <!-- ======================================================
+       GRID 展示區
+  ====================================================== -->
+    <h2 class="section-title">Grid Components Showcase</h2>
+
+
+    <!-- ========== Grid 1 ========== -->
+    <section class="section">
+      <h3>Grid 元件 1：三卡片等寬</h3>
+      <p class="desc">使用 repeat(3, 1fr) 建立固定三欄。</p>
+      <div class="grid-q1 grid-3">
+        <div class="card">
+          <img src="https://picsum.photos/id/201/400/250">
+          <p>山霧散開時的安靜片刻</p>
+        </div>
+
+        <div class="card">
+          <img src="https://picsum.photos/id/202/400/250">
+          <p>光落在湖面的柔軟節奏</p>
+        </div>
+
+        <div class="card">
+          <img src="https://picsum.photos/id/203/400/250">
+          <p>沿著山徑找到自己的方向</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== Grid 2 ========== -->
+    <section class="section">
+      <h3>Grid 元件 2：左右兩欄排版</h3>
+      <p class="desc">使用 grid-template-columns: 3fr 1fr 建立兩欄佈局。Grid 直接定義欄寬，無需 flex ratio。</p>
+
+      <div class="grid-q2">
+        <div class="content">
+          <h4>靜心筆記</h4>
+          <p>
+            有些時候，我們需要一個安靜的位置，讓思緒落地。
+            主要內容區就像內在的書寫空間，而側欄則放著那些提醒我們停下來呼吸的小風景。
+            兩者一起，組成一段溫柔而平衡的閱讀體驗。
+          </p>
+        </div>
+        <div class="sidebar">
+          <img src="https://picsum.photos/id/1043/400/300">
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== Grid 3 ========== -->
+    <section class="section">
+      <h3>Grid 元件 3：RWD 卡片牆（auto-fit）</h3>
+      <p class="desc">使用 auto-fit × minmax 製作彈性卡片布局。</p>
+
+      <div class="grid-q3">
+        <img src="https://picsum.photos/id/10/400/250" alt="">
+        <img src="https://picsum.photos/id/20/400/250" alt="">
+        <img src="https://picsum.photos/id/30/400/250" alt="">
+        <img src="https://picsum.photos/id/40/400/250" alt="">
+        <img src="https://picsum.photos/id/50/400/250" alt="">
+        <img src="https://picsum.photos/id/60/400/250" alt="">
+        <img src="https://picsum.photos/id/70/400/250" alt="">
+        <img src="https://picsum.photos/id/80/400/250" alt="">
+      </div>
+    </section>
+
+
+    <!-- ========== Grid 4 ========== -->
+    <section class="section">
+      <h3>Grid 元件 4：Header 排版（Grid）</h3>
+      <p class="desc">使用 grid-template-columns 排版 LOGO 與導覽列。</p>
+
+      <header class="grid-q4">
+        <img src="./images/logo.jpg" alt="Logo">
+        <nav class="nav">
+          <a href="#">首頁</a>
+          <a href="#">作品</a>
+          <a href="#">聯絡</a>
+        </nav>
+      </header>
+    </section>
+
+
+    <!-- ========== Grid 5 ========== -->
+    <section class="section">
+      <h3>Grid 元件 5：圖片錯落排列</h3>
+      <p class="desc">Grid 更容易做瀑布流與錯落布局。</p>
+
+      <div class="grid-q5">
+        <img class="tall" src="https://picsum.photos/id/1018/400/600">
+        <img src="https://picsum.photos/id/1025/400/300">
+        <img src="https://picsum.photos/id/1035/400/300">
+        <img class="wide" src="https://picsum.photos/id/1040/600/300">
+      </div>
+    </section>
+
+
+    <!-- ========== Grid 6 ========== -->
+<section class="section">
+  <h3>Grid 元件 6：Landing Page（Grid）</h3>
+  <p class="desc">使用 Grid 排出 Hero、特色介紹與兩欄圖文的示範頁面。</p>
+
+  <div class="grid-q6 layout-grid">
+
+    <!-- Header -->
+    <header class="lp-header card lp-header-bar">
+      <div class="logo">Abbie</div>
+      <nav class="menu">
+        <a href="#">作品</a>
+        <a href="#">紀錄</a>
+        <a href="#">關於</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <img src="https://picsum.photos/id/310/1200/400" alt="靜謐湖面的晨光">
+    </section>
+
+    <!-- Features -->
+    <div class="lp-features">
+      <div class="card">
+        <img src="https://picsum.photos/id/1011/400/250">
+        <p>像風一樣的視覺流動</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/id/1003/400/250">
+        <p>乾淨結構帶來的安定感</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/id/1015/400/250">
+        <p>讓使用者能自在呼吸的版面</p>
+      </div>
+    </div>
+
+    <!-- Two Column -->
+    <section class="twocol">
+      <img src="https://picsum.photos/id/320/600/400" alt="山林的清晨霧氣">
+
+      <div class="text">
+        <h3>把畫面整理成一種平靜</h3>
+        <p>
+          無論是排版、結構，或是生活本身，清楚的層次都能帶來安穩的節奏。
+          在自然的色溫與線條裡，人總能重新找到自己的重心。
+        </p>
+        <p>
+          前端布局對我而言，不只是技術，而是一種整理心緒的方式──
+          每個區塊、每份留白，都像是在混亂之間，替自己留下更接近平靜的位置。
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+     
+    <footer class="footer">
+      © 2025 Abbie ・ 在每一份設計裡留下一點自然與溫度
+    </footer>
+
+  </div>
+</section>
+
+
+    <!-- ============================
+       Footer
+  ============================= -->
+    <footer class="site-footer">
+      <p>© 2024 CSS Layout Showcase. Designed & Coded by Abbie.</p>
+    </footer>
+
+</body>
+
+</html>
